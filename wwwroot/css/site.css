@@ -309,3 +309,25 @@ body {
 .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+/* ---------- Territorios del empleado (employee_territories) ---------- */
+.territory-list {
+    max-height: 42rem;
+    overflow-y: auto;
+}
+
+.territory-list h3 {
+    color: var(--nw-primary-dark);
+    border-bottom: 1px solid var(--nw-border);
+    padding-bottom: 0.25rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--nw-primary);
+    border-color: var(--nw-primary);
+}
+
+/* Botón deshabilitado cuando el borrado está bloqueado */
+.btn-danger:disabled {
+    opacity: 0.45;
+}

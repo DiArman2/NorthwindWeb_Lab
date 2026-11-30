@@ -82,7 +82,9 @@
             </div>
             <div class="mb-3">
                 <label asp-for="ReportsTo" class="form-label"></label>
-                <select asp-for="ReportsTo" class="form-select" asp-items="ViewBag.ReportsTo"></select>
+                <select asp-for="ReportsTo" class="form-select" asp-items="ViewBag.ReportsTo">
+                    <option value="">— Sin jefe directo —</option>
+                </select>
             </div>
             <div class="mb-3">
                 <label asp-for="PhotoPath" class="form-label"></label>

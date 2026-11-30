@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindWeb.Data;
+using NorthwindWeb.Helpers;
 using NorthwindWeb.Models;
 
 namespace NorthwindWeb.Controllers
@@ -162,9 +163,19 @@ namespace NorthwindWeb.Controllers
             if (usState != null)
             {
                 _context.UsStates.Remove(usState);
+                try
+                {
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Estado eliminado correctamente.";
+                }
+                catch (DbUpdateException ex)
+                {
+                    // Respaldo: la base rechazó el borrado por una clave foránea
+                    TempData["Error"] = DbErrors.ToSpanish(ex, deleting: true);
+                    return RedirectToAction(nameof(Delete), new { id });
+                }
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

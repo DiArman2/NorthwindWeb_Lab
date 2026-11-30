@@ -106,7 +106,36 @@
         </dd>
     </dl>
 </div>
+
+<!-- employee_territories: territorios que atiende el empleado -->
+<div class="card mt-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Territorios asignados</span>
+        <span class="badge text-bg-primary">@Model!.Territories.Count</span>
+    </div>
+    <div class="card-body">
+        @if (Model.Territories.Count == 0)
+        {
+            <p class="text-muted mb-0">El empleado no tiene territorios asignados.</p>
+        }
+        else
+        {
+            @foreach (var region in Model.Territories.GroupBy(t => t.Region.RegionDescription.Trim()))
+            {
+                <div class="mb-2">
+                    <span class="fw-semibold me-2">@region.Key:</span>
+                    @foreach (var territorio in region)
+                    {
+                        <span class="badge text-bg-light border me-1">@territorio.TerritoryDescription.Trim()</span>
+                    }
+                </div>
+            }
+        }
+    </div>
+</div>
+
 <div class="mt-3 d-flex gap-2">
     <a asp-action="Edit" asp-route-id="@Model?.EmployeeId" class="btn btn-primary">Editar</a>
+    <a asp-action="Edit" asp-route-id="@Model?.EmployeeId" asp-fragment="territorios" class="btn btn-outline-primary">Gestionar territorios</a>
     <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
 </div>

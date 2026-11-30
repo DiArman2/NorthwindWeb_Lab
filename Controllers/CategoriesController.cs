@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindWeb.Data;
+using NorthwindWeb.Helpers;
 using NorthwindWeb.Models;
 
 namespace NorthwindWeb.Controllers
@@ -149,6 +150,8 @@ namespace NorthwindWeb.Controllers
                 return NotFound();
             }
 
+            ViewBag.BloqueoEliminar = await GetDeleteBlockAsync(id.Value);
+
             return View(category);
         }
 
@@ -157,14 +160,37 @@ namespace NorthwindWeb.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(short id)
         {
+            // Comprobar dependientes antes de borrar; la vista Delete muestra el motivo
+            if (await GetDeleteBlockAsync(id) != null)
+            {
+                return RedirectToAction(nameof(Delete), new { id });
+            }
+
             var category = await _context.Categories.FindAsync(id);
             if (category != null)
             {
                 _context.Categories.Remove(category);
+                try
+                {
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Categoría eliminada correctamente.";
+                }
+                catch (DbUpdateException ex)
+                {
+                    // Respaldo: la base rechazó el borrado por una clave foránea
+                    TempData["Error"] = DbErrors.ToSpanish(ex, deleting: true);
+                    return RedirectToAction(nameof(Delete), new { id });
+                }
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        // Motivo por el que no se puede eliminar, o null si no tiene dependientes
+        private async Task<string?> GetDeleteBlockAsync(short id)
+        {
+            return DbErrors.DependentsMessage("la categoría",
+                (await _context.Products.CountAsync(p => p.CategoryId == id), "producto asociado", "productos asociados"));
         }
 
         private bool CategoryExists(short id)

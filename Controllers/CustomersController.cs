@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindWeb.Data;
+using NorthwindWeb.Helpers;
 using NorthwindWeb.Models;
 
 namespace NorthwindWeb.Controllers
@@ -92,11 +93,30 @@ namespace NorthwindWeb.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("CustomerId,CompanyName,ContactName,ContactTitle,Address,City,Region,PostalCode,Country,Phone,Fax")] Customer customer)
         {
+            // El código lo escribe el usuario: normalizar y validar que no exista
+            customer.CustomerId = customer.CustomerId?.Trim().ToUpperInvariant()!;
+            if (!string.IsNullOrEmpty(customer.CustomerId)
+                && await _context.Customers.AnyAsync(c => c.CustomerId == customer.CustomerId))
+            {
+                ModelState.AddModelError(nameof(Customer.CustomerId),
+                    $"Ya existe un cliente con el código {customer.CustomerId}.");
+            }
+
             if (ModelState.IsValid)
             {
                 _context.Add(customer);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Cliente creado correctamente.";
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException ex)
+                {
+                    // Respaldo si otro usuario creó el mismo código entre la validación y el guardado
+                    _context.Entry(customer).State = EntityState.Detached;
+                    ModelState.AddModelError("", DbErrors.ToSpanish(ex));
+                }
             }
             return View(customer);
         }
@@ -167,6 +187,8 @@ namespace NorthwindWeb.Controllers
                 return NotFound();
             }
 
+            ViewBag.BloqueoEliminar = await GetDeleteBlockAsync(id);
+
             return View(customer);
         }
 
@@ -175,14 +197,37 @@ namespace NorthwindWeb.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
+            // Comprobar dependientes antes de borrar; la vista Delete muestra el motivo
+            if (await GetDeleteBlockAsync(id) != null)
+            {
+                return RedirectToAction(nameof(Delete), new { id });
+            }
+
             var customer = await _context.Customers.FindAsync(id);
             if (customer != null)
             {
                 _context.Customers.Remove(customer);
+                try
+                {
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Cliente eliminado correctamente.";
+                }
+                catch (DbUpdateException ex)
+                {
+                    // Respaldo: la base rechazó el borrado por una clave foránea
+                    TempData["Error"] = DbErrors.ToSpanish(ex, deleting: true);
+                    return RedirectToAction(nameof(Delete), new { id });
+                }
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        // Motivo por el que no se puede eliminar, o null si no tiene dependientes
+        private async Task<string?> GetDeleteBlockAsync(string id)
+        {
+            return DbErrors.DependentsMessage("el cliente",
+                (await _context.Orders.CountAsync(o => o.CustomerId == id), "pedido", "pedidos"));
         }
 
         private bool CustomerExists(string id)

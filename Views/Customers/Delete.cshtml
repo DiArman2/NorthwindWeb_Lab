@@ -6,7 +6,7 @@
 
 <h1 class="page-title">@ViewData["Title"]</h1>
 
-<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<partial name="_DeleteWarning" />
 <div>
     <dl class="row detail-list">
         <dt class="col-sm-3">
@@ -73,7 +73,7 @@
 
     <form asp-action="Delete" class="mt-3 d-flex gap-2">
         <input type="hidden" asp-for="CustomerId" />
-        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" disabled="@(ViewBag.BloqueoEliminar != null ? "disabled" : null)" />
         <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
     </form>
 </div>

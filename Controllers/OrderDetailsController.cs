@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NorthwindWeb.Data;
+using NorthwindWeb.Helpers;
 using NorthwindWeb.Models;
 
 namespace NorthwindWeb.Controllers;
@@ -56,8 +57,18 @@ public class OrderDetailsController : Controller
         if (ModelState.IsValid)
         {
             _context.Add(orderDetail);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Detalle de pedido creado correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateException ex)
+            {
+                // Respaldo si otro usuario creó la misma clave entre la validación y el guardado
+                _context.Entry(orderDetail).State = EntityState.Detached;
+                ModelState.AddModelError("", DbErrors.ToSpanish(ex));
+            }
         }
         LoadLists(orderDetail);
         return View(orderDetail);
@@ -109,7 +120,16 @@ public class OrderDetailsController : Controller
         if (item != null)
         {
             _context.OrderDetails.Remove(item);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Detalle de pedido eliminado correctamente.";
+            }
+            catch (DbUpdateException ex)
+            {
+                TempData["Error"] = DbErrors.ToSpanish(ex, deleting: true);
+                return RedirectToAction(nameof(Delete), new { orderId, productId });
+            }
         }
         return RedirectToAction(nameof(Index));
     }

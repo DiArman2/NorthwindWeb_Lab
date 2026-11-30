@@ -17,11 +17,15 @@
             </div>
             <div class="mb-3">
                 <label asp-for="SupplierId" class="form-label"></label>
-                <select asp-for="SupplierId" class="form-select" asp-items="ViewBag.SupplierId"></select>
+                <select asp-for="SupplierId" class="form-select" asp-items="ViewBag.SupplierId">
+                    <option value="">— Sin proveedor —</option>
+                </select>
             </div>
             <div class="mb-3">
                 <label asp-for="CategoryId" class="form-label"></label>
-                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                    <option value="">— Sin categoría —</option>
+                </select>
             </div>
             <div class="mb-3">
                 <label asp-for="QuantityPerUnit" class="form-label"></label>

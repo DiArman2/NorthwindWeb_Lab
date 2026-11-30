@@ -13,12 +13,16 @@
             <input type="hidden" asp-for="OrderId" />
             <div class="mb-3">
                 <label asp-for="CustomerId" class="form-label"></label>
-                <select asp-for="CustomerId" class="form-control" asp-items="ViewBag.CustomerId"></select>
+                <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId">
+                    <option value="">— Sin cliente —</option>
+                </select>
                 <span asp-validation-for="CustomerId" class="text-danger"></span>
             </div>
             <div class="mb-3">
                 <label asp-for="EmployeeId" class="form-label"></label>
-                <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.EmployeeId"></select>
+                <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeId">
+                    <option value="">— Sin empleado —</option>
+                </select>
                 <span asp-validation-for="EmployeeId" class="text-danger"></span>
             </div>
             <div class="mb-3">
@@ -38,7 +42,9 @@
             </div>
             <div class="mb-3">
                 <label asp-for="ShipVia" class="form-label"></label>
-                <select asp-for="ShipVia" class="form-control" asp-items="ViewBag.ShipVia"></select>
+                <select asp-for="ShipVia" class="form-select" asp-items="ViewBag.ShipVia">
+                    <option value="">— Sin transportista —</option>
+                </select>
                 <span asp-validation-for="ShipVia" class="text-danger"></span>
             </div>
             <div class="mb-3">
