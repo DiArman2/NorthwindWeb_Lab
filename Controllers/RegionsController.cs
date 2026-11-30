@@ -19,10 +19,12 @@ namespace NorthwindWeb.Controllers
             _context = context;
         }
 
-        // GET: Regions
-        public async Task<IActionResult> Index()
+        // GET: Regions (paginado de 5 en 5)
+        public async Task<IActionResult> Index(int? pageNumber)
         {
-            return View(await _context.Regions.ToListAsync());
+            var query = _context.Regions.AsNoTracking()
+                .OrderBy(r => r.RegionId);
+            return View(await PaginatedList<Region>.CreateAsync(query, pageNumber));
         }
 
         // GET: Regions/Details/5

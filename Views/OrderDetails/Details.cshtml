@@ -1,0 +1,13 @@
+@model NorthwindWeb.Models.OrderDetail
+@{ ViewData["Title"] = "Detalles"; }
+
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-2">Pedido</dt><dd class="col-sm-10">@Model.OrderId</dd>
+    <dt class="col-sm-2">Producto</dt><dd class="col-sm-10">@Model.Product.ProductName</dd>
+    <dt class="col-sm-2">Precio</dt><dd class="col-sm-10">@Model.UnitPrice</dd>
+    <dt class="col-sm-2">Cantidad</dt><dd class="col-sm-10">@Model.Quantity</dd>
+    <dt class="col-sm-2">Descuento</dt><dd class="col-sm-10">@Model.Discount</dd>
+</dl>
+<a asp-action="Edit" asp-route-orderId="@Model.OrderId" asp-route-productId="@Model.ProductId">Editar</a> |
+<a asp-action="Index">Volver</a>

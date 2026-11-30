@@ -1,0 +1,16 @@
+@model NorthwindWeb.Models.OrderDetail
+@{ ViewData["Title"] = "Eliminar detalle"; }
+
+<h1>Eliminar</h1>
+<h3>¿Seguro que deseas eliminar este detalle?</h3>
+<dl class="row">
+    <dt class="col-sm-2">Pedido</dt><dd class="col-sm-10">@Model.OrderId</dd>
+    <dt class="col-sm-2">Producto</dt><dd class="col-sm-10">@Model.Product.ProductName</dd>
+    <dt class="col-sm-2">Cantidad</dt><dd class="col-sm-10">@Model.Quantity</dd>
+</dl>
+<form asp-action="Delete">
+    <input type="hidden" name="orderId" value="@Model.OrderId" />
+    <input type="hidden" name="productId" value="@Model.ProductId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

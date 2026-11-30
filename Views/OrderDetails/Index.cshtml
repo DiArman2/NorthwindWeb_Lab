@@ -1,0 +1,30 @@
+@model PaginatedList<NorthwindWeb.Models.OrderDetail>
+@{ ViewData["Title"] = "Detalle de pedidos"; }
+
+<h1>Detalle de pedidos</h1>
+<p><a asp-action="Create" class="btn btn-primary">Crear nuevo</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Pedido</th><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Descuento</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.OrderId</td>
+            <td>@item.Product.ProductName</td>
+            <td>@item.UnitPrice</td>
+            <td>@item.Quantity</td>
+            <td>@item.Discount</td>
+            <td>
+                <a asp-action="Edit" asp-route-orderId="@item.OrderId" asp-route-productId="@item.ProductId">Editar</a> |
+                <a asp-action="Details" asp-route-orderId="@item.OrderId" asp-route-productId="@item.ProductId">Detalles</a> |
+                <a asp-action="Delete" asp-route-orderId="@item.OrderId" asp-route-productId="@item.ProductId">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<partial name="_Pager" model="Model" />

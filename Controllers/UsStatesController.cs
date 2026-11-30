@@ -19,10 +19,12 @@ namespace NorthwindWeb.Controllers
             _context = context;
         }
 
-        // GET: UsStates
-        public async Task<IActionResult> Index()
+        // GET: UsStates (paginado de 5 en 5)
+        public async Task<IActionResult> Index(int? pageNumber)
         {
-            return View(await _context.UsStates.ToListAsync());
+            var query = _context.UsStates.AsNoTracking()
+                .OrderBy(s => s.StateName);
+            return View(await PaginatedList<UsState>.CreateAsync(query, pageNumber));
         }
 
         // GET: UsStates/Details/5

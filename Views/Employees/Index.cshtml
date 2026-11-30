@@ -1,4 +1,4 @@
-@model IEnumerable<NorthwindWeb.Models.Employee>
+@model PaginatedList<NorthwindWeb.Models.Employee>
 
 @{
     ViewData["Title"] = "Index";
@@ -13,55 +13,55 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.LastName)
+                @Html.DisplayNameFor(model => model[0].LastName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.FirstName)
+                @Html.DisplayNameFor(model => model[0].FirstName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Title)
+                @Html.DisplayNameFor(model => model[0].Title)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.TitleOfCourtesy)
+                @Html.DisplayNameFor(model => model[0].TitleOfCourtesy)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.BirthDate)
+                @Html.DisplayNameFor(model => model[0].BirthDate)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.HireDate)
+                @Html.DisplayNameFor(model => model[0].HireDate)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Address)
+                @Html.DisplayNameFor(model => model[0].Address)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.City)
+                @Html.DisplayNameFor(model => model[0].City)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Region)
+                @Html.DisplayNameFor(model => model[0].Region)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.PostalCode)
+                @Html.DisplayNameFor(model => model[0].PostalCode)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Country)
+                @Html.DisplayNameFor(model => model[0].Country)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.HomePhone)
+                @Html.DisplayNameFor(model => model[0].HomePhone)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Extension)
+                @Html.DisplayNameFor(model => model[0].Extension)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Photo)
+                @Html.DisplayNameFor(model => model[0].Photo)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Notes)
+                @Html.DisplayNameFor(model => model[0].Notes)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.PhotoPath)
+                @Html.DisplayNameFor(model => model[0].PhotoPath)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ReportsToNavigation)
+                @Html.DisplayNameFor(model => model[0].ReportsToNavigation)
             </th>
             <th></th>
         </tr>
@@ -129,3 +129,5 @@
 }
     </tbody>
 </table>
+
+<partial name="_Pager" model="Model" />
