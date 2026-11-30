@@ -19,7 +19,17 @@ public class OrderDetailsController : Controller
             .Include(o => o.Order)
             .Include(o => o.Product)
             .OrderBy(o => o.OrderId).ThenBy(o => o.ProductId);
+        await LoadIndicatorsAsync();
         return View(await PaginatedList<OrderDetail>.CreateAsync(query, pageNumber));
+    }
+
+    // Indicadores del módulo (calculados en la base de datos)
+    private async Task LoadIndicatorsAsync()
+    {
+        ViewBag.TotalRegistros = await _context.OrderDetails.CountAsync();
+        ViewBag.CantidadVendida = await _context.OrderDetails.SumAsync(o => (int)o.Quantity);
+        ViewBag.MontoTotal = await _context.OrderDetails
+            .SumAsync(o => o.UnitPrice * o.Quantity * (1 - o.Discount));
     }
 
     public async Task<IActionResult> Details(short? orderId, short? productId)

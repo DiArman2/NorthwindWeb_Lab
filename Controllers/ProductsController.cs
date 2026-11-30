@@ -26,7 +26,26 @@ namespace NorthwindWeb.Controllers
                 .Include(p => p.Category)
                 .Include(p => p.Supplier)
                 .OrderBy(p => p.ProductName);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Product>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Products.CountAsync();
+            ViewBag.PrecioPromedio = await _context.Products.AverageAsync(p => p.UnitPrice) ?? 0m;
+            ViewBag.Descontinuados = await _context.Products.CountAsync(p => p.Discontinued);
+            ViewBag.StockTotal = await _context.Products.SumAsync(p => (int?)p.UnitsInStock) ?? 0;
+
+            // Se excluyen los NULL porque PostgreSQL los ordena primero en DESC
+            var masCaro = await _context.Products
+                .Where(p => p.UnitPrice != null)
+                .OrderByDescending(p => p.UnitPrice)
+                .Select(p => new { p.ProductName, p.UnitPrice })
+                .FirstOrDefaultAsync();
+            ViewBag.ProductoMasCaro = masCaro?.ProductName ?? "—";
+            ViewBag.PrecioMasCaro = masCaro?.UnitPrice ?? 0m;
         }
 
         // GET: Products/Details/5

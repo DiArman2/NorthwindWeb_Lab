@@ -25,7 +25,16 @@ namespace NorthwindWeb.Controllers
             var query = _context.Territories.AsNoTracking()
                 .Include(t => t.Region)
                 .OrderBy(t => t.TerritoryId);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Territory>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Territories.CountAsync();
+            ViewBag.ConEmpleados = await _context.Territories.CountAsync(t => t.Employees.Any());
+            ViewBag.SinEmpleados = await _context.Territories.CountAsync(t => !t.Employees.Any());
         }
 
         // GET: Territories/Details/5

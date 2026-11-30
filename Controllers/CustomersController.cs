@@ -24,7 +24,41 @@ namespace NorthwindWeb.Controllers
         {
             var query = _context.Customers.AsNoTracking()
                 .OrderBy(c => c.CompanyName);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Customer>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Customers.CountAsync();
+            ViewBag.TotalPaises = await _context.Customers
+                .Where(c => c.Country != null)
+                .Select(c => c.Country)
+                .Distinct()
+                .CountAsync();
+
+            // Top 5 de países: GROUP BY + LIMIT en la base de datos
+            var porPais = await _context.Customers
+                .Where(c => c.Country != null)
+                .GroupBy(c => c.Country!)
+                .Select(g => new { Nombre = g.Key, Total = g.Count() })
+                .OrderByDescending(g => g.Total).ThenBy(g => g.Nombre)
+                .Take(5)
+                .ToListAsync();
+            ViewBag.PorPais = porPais.Select(g => new KeyValuePair<string, int>(g.Nombre, g.Total)).ToList();
+            ViewBag.PaisTop = porPais.FirstOrDefault()?.Nombre ?? "—";
+            ViewBag.PaisTopTotal = porPais.FirstOrDefault()?.Total ?? 0;
+
+            // Ciudad con más clientes
+            var ciudadTop = await _context.Customers
+                .Where(c => c.City != null)
+                .GroupBy(c => c.City!)
+                .Select(g => new { Nombre = g.Key, Total = g.Count() })
+                .OrderByDescending(g => g.Total).ThenBy(g => g.Nombre)
+                .FirstOrDefaultAsync();
+            ViewBag.CiudadTop = ciudadTop?.Nombre ?? "—";
+            ViewBag.CiudadTopTotal = ciudadTop?.Total ?? 0;
         }
 
         // GET: Customers/Details/5

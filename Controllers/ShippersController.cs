@@ -24,7 +24,21 @@ namespace NorthwindWeb.Controllers
         {
             var query = _context.Shippers.AsNoTracking()
                 .OrderBy(s => s.CompanyName);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Shipper>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Shippers.CountAsync();
+
+            var top = await _context.Shippers
+                .Select(s => new { s.CompanyName, Total = s.Orders.Count() })
+                .OrderByDescending(s => s.Total).ThenBy(s => s.CompanyName)
+                .FirstOrDefaultAsync();
+            ViewBag.TransportistaTop = top?.CompanyName ?? "—";
+            ViewBag.TransportistaTopTotal = top?.Total ?? 0;
         }
 
         // GET: Shippers/Details/5

@@ -6,6 +6,28 @@
 
 <h1>Index</h1>
 
+<!-- Indicadores calculados con LINQ en el controlador -->
+<div class="card mb-3">
+    <div class="card-header fw-semibold">Indicadores</div>
+    <div class="card-body">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md">
+                <div class="small text-muted">Total de regiones</div>
+                <div class="fs-4 fw-bold">@ViewBag.TotalRegistros</div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="small text-muted">Territorios registrados</div>
+                <div class="fs-4 fw-bold">@ViewBag.TotalTerritorios</div>
+            </div>
+            <div class="col-12 col-md">
+                <div class="small text-muted">Región con más territorios</div>
+                <div class="fs-5 fw-bold">@ViewBag.RegionTop</div>
+                <div class="small">@ViewBag.RegionTopTotal territorios</div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <p>
     <a asp-action="Create">Create New</a>
 </p>

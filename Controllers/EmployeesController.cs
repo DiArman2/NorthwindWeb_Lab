@@ -25,7 +25,35 @@ namespace NorthwindWeb.Controllers
             var query = _context.Employees.AsNoTracking()
                 .Include(e => e.ReportsToNavigation)
                 .OrderBy(e => e.LastName).ThenBy(e => e.FirstName);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Employee>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Employees.CountAsync();
+
+            // Agrupación por país: solo viajan a memoria los grupos ya contados
+            var porPais = await _context.Employees
+                .Where(e => e.Country != null)
+                .GroupBy(e => e.Country!)
+                .Select(g => new { Nombre = g.Key, Total = g.Count() })
+                .OrderByDescending(g => g.Total).ThenBy(g => g.Nombre)
+                .ToListAsync();
+            ViewBag.PorPais = porPais.Select(g => new KeyValuePair<string, int>(g.Nombre, g.Total)).ToList();
+            ViewBag.PaisTop = porPais.FirstOrDefault()?.Nombre ?? "—";
+            ViewBag.PaisTopTotal = porPais.FirstOrDefault()?.Total ?? 0;
+
+            // Ciudad con más empleados
+            var ciudadTop = await _context.Employees
+                .Where(e => e.City != null)
+                .GroupBy(e => e.City!)
+                .Select(g => new { Nombre = g.Key, Total = g.Count() })
+                .OrderByDescending(g => g.Total).ThenBy(g => g.Nombre)
+                .FirstOrDefaultAsync();
+            ViewBag.CiudadTop = ciudadTop?.Nombre ?? "—";
+            ViewBag.CiudadTopTotal = ciudadTop?.Total ?? 0;
         }
 
         // GET: Employees/Details/5

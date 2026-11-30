@@ -27,7 +27,16 @@ namespace NorthwindWeb.Controllers
                 .Include(o => o.Employee)
                 .Include(o => o.ShipViaNavigation)
                 .OrderBy(o => o.OrderId);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<Order>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.Orders.CountAsync();
+            ViewBag.FletePromedio = await _context.Orders.AverageAsync(o => o.Freight) ?? 0m;
+            ViewBag.SinEnviar = await _context.Orders.CountAsync(o => o.ShippedDate == null);
         }
 
         // GET: Orders/Details/5

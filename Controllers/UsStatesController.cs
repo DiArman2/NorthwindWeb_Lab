@@ -24,7 +24,24 @@ namespace NorthwindWeb.Controllers
         {
             var query = _context.UsStates.AsNoTracking()
                 .OrderBy(s => s.StateName);
+            await LoadIndicatorsAsync();
             return View(await PaginatedList<UsState>.CreateAsync(query, pageNumber));
+        }
+
+        // Indicadores del módulo (calculados en la base de datos)
+        private async Task LoadIndicatorsAsync()
+        {
+            ViewBag.TotalRegistros = await _context.UsStates.CountAsync();
+
+            var porRegion = await _context.UsStates
+                .Where(s => s.StateRegion != null)
+                .GroupBy(s => s.StateRegion!)
+                .Select(g => new { Nombre = g.Key, Total = g.Count() })
+                .OrderByDescending(g => g.Total).ThenBy(g => g.Nombre)
+                .ToListAsync();
+            ViewBag.TotalRegiones = porRegion.Count;
+            ViewBag.RegionTop = porRegion.FirstOrDefault()?.Nombre ?? "—";
+            ViewBag.RegionTopTotal = porRegion.FirstOrDefault()?.Total ?? 0;
         }
 
         // GET: UsStates/Details/5

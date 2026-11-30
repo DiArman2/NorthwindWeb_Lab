@@ -2,6 +2,27 @@
 @{ ViewData["Title"] = "Detalle de pedidos"; }
 
 <h1>Detalle de pedidos</h1>
+
+<!-- Indicadores calculados con LINQ en el controlador -->
+<div class="card mb-3">
+    <div class="card-header fw-semibold">Indicadores</div>
+    <div class="card-body">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md">
+                <div class="small text-muted">Líneas de detalle</div>
+                <div class="fs-4 fw-bold">@($"{ViewBag.TotalRegistros:N0}")</div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="small text-muted">Cantidad total vendida</div>
+                <div class="fs-4 fw-bold">@($"{ViewBag.CantidadVendida:N0}")</div>
+            </div>
+            <div class="col-12 col-md">
+                <div class="small text-muted">Monto total (con descuento)</div>
+                <div class="fs-4 fw-bold">$@($"{ViewBag.MontoTotal:N2}")</div>
+            </div>
+        </div>
+    </div>
+</div>
 <p><a asp-action="Create" class="btn btn-primary">Crear nuevo</a></p>
 
 <table class="table table-striped">
