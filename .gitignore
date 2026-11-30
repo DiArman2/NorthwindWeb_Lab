@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Respaldos locales de la base (el respaldo del proyecto esta en Database/)
+*.dump
+*.bak
+northwind_backup*
