@@ -59,7 +59,7 @@ namespace NorthwindWeb.Controllers
         // GET: Territories/Create
         public IActionResult Create()
         {
-            ViewData["RegionId"] = new SelectList(_context.Regions, "RegionId", "RegionId");
+            ViewData["RegionId"] = new SelectList(_context.Regions.OrderBy(r => r.RegionDescription), "RegionId", "RegionDescription");
             return View();
         }
 
@@ -76,7 +76,7 @@ namespace NorthwindWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["RegionId"] = new SelectList(_context.Regions, "RegionId", "RegionId", territory.RegionId);
+            ViewData["RegionId"] = new SelectList(_context.Regions.OrderBy(r => r.RegionDescription), "RegionId", "RegionDescription", territory.RegionId);
             return View(territory);
         }
 
@@ -93,7 +93,7 @@ namespace NorthwindWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["RegionId"] = new SelectList(_context.Regions, "RegionId", "RegionId", territory.RegionId);
+            ViewData["RegionId"] = new SelectList(_context.Regions.OrderBy(r => r.RegionDescription), "RegionId", "RegionDescription", territory.RegionId);
             return View(territory);
         }
 
@@ -129,7 +129,7 @@ namespace NorthwindWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["RegionId"] = new SelectList(_context.Regions, "RegionId", "RegionId", territory.RegionId);
+            ViewData["RegionId"] = new SelectList(_context.Regions.OrderBy(r => r.RegionDescription), "RegionId", "RegionDescription", territory.RegionId);
             return View(territory);
         }
 

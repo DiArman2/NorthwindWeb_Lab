@@ -1,10 +1,10 @@
 @model PaginatedList<NorthwindWeb.Models.Region>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Regiones";
 }
 
-<h1>Index</h1>
+<h1 class="page-title">@ViewData["Title"]</h1>
 
 <!-- Indicadores calculados con LINQ en el controlador -->
 <div class="card mb-3">
@@ -29,31 +29,33 @@
 </div>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary">+ Nueva región</a>
 </p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model[0].RegionDescription)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.RegionDescription)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.RegionId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.RegionId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.RegionId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="table-responsive">
+    <table class="table table-hover align-middle table-nw">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].RegionDescription)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RegionDescription)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.RegionId" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.RegionId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.RegionId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+</div>
 
 <partial name="_Pager" model="Model" />

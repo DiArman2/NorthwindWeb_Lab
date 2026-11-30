@@ -1,10 +1,10 @@
 @model PaginatedList<NorthwindWeb.Models.Product>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Productos";
 }
 
-<h1>Index</h1>
+<h1 class="page-title">@ViewData["Title"]</h1>
 
 <!-- Indicadores calculados con LINQ en el controlador -->
 <div class="card mb-3">
@@ -37,79 +37,81 @@
 </div>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary">+ Nuevo producto</a>
 </p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model[0].ProductName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].QuantityPerUnit)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].UnitPrice)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].UnitsInStock)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].UnitsOnOrder)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].ReorderLevel)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].Discontinued)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].Category)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model[0].Supplier)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.ProductName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.QuantityPerUnit)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UnitPrice)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UnitsInStock)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UnitsOnOrder)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ReorderLevel)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Discontinued)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category.CategoryId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Supplier.SupplierId)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ProductId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ProductId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ProductId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="table-responsive">
+    <table class="table table-hover align-middle table-nw">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].ProductName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].QuantityPerUnit)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].UnitPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].UnitsInStock)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].UnitsOnOrder)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].ReorderLevel)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Discontinued)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Category)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Supplier)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var item in Model) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.QuantityPerUnit)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UnitPrice)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UnitsInStock)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UnitsOnOrder)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ReorderLevel)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Discontinued)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Category!.CategoryName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Supplier!.CompanyName)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+</div>
 
 <partial name="_Pager" model="Model" />

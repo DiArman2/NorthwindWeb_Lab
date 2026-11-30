@@ -1,31 +1,311 @@
+/* ==========================================================
+   NorthwindWeb - tema claro propio sobre Bootstrap 5.3
+   ========================================================== */
+
+/* ---------- Colores de marca ---------- */
+:root {
+    --nw-primary: #1f4e79;
+    --nw-primary-dark: #163a5c;
+    --nw-primary-light: #e7eff7;
+    --nw-accent: #e0a526;
+    --nw-bg: #f4f6f9;
+    --nw-surface: #ffffff;
+    --nw-border: #d5dde6;
+    --nw-text: #1d2733;
+    --nw-muted: #4f5d6b;
+    --nw-ventas: #1f4e79;
+    --nw-catalogo: #2b7a4b;
+    --nw-personal: #7b3f8f;
+
+    /* Ajustes de Bootstrap para mantener buen contraste */
+    --bs-body-bg: var(--nw-surface);
+    --bs-body-color: var(--nw-text);
+    --bs-secondary-color: var(--nw-muted);
+    --bs-border-color: var(--nw-border);
+    --bs-link-color-rgb: 31, 78, 121;
+    --bs-link-hover-color-rgb: 22, 58, 92;
+    --bs-primary-rgb: 31, 78, 121;
+    color-scheme: light;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 15px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* Pie de página al fondo aunque haya poco contenido */
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--nw-bg);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.text-muted {
+    color: var(--nw-muted) !important;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Contenedor más ancho que el de Bootstrap para tablas con muchas columnas */
+.container-nw {
+    max-width: 1560px;
+    padding-inline: 1.5rem;
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar-nw {
+    background-color: var(--nw-primary);
+    border-bottom: 4px solid var(--nw-accent);
+    --bs-navbar-color: rgba(255, 255, 255, 0.88);
+    --bs-navbar-hover-color: #ffffff;
+    --bs-navbar-active-color: #ffffff;
+    --bs-navbar-brand-color: #ffffff;
+    --bs-navbar-brand-hover-color: #ffffff;
+    --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.5);
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-nw .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-right: 0.35rem;
+    border-radius: 0.4rem;
+    background-color: var(--nw-accent);
+    color: var(--nw-primary-dark);
+    font-weight: 800;
+}
+
+.navbar-nw .nav-link {
+    border-radius: 0.35rem;
+    padding-inline: 0.75rem !important;
+}
+
+/* Enlace activo: fondo claro translúcido y subrayado de acento */
+.navbar-nw .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 -3px 0 var(--nw-accent);
+    font-weight: 600;
+}
+
+.navbar-nw .dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--nw-primary);
+    --bs-dropdown-link-active-color: #ffffff;
+    --bs-dropdown-link-hover-bg: var(--nw-primary-light);
+    border-color: var(--nw-border);
+    box-shadow: 0 0.5rem 1.25rem rgba(22, 58, 92, 0.15);
+}
+
+/* ---------- Encabezados ---------- */
+.page-title {
+    color: var(--nw-primary-dark);
+    font-weight: 700;
+    font-size: 1.75rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 3px solid var(--nw-accent);
+    display: inline-block;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+    border-radius: 0.4rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--nw-primary);
+    --bs-btn-border-color: var(--nw-primary);
+    --bs-btn-hover-bg: var(--nw-primary-dark);
+    --bs-btn-hover-border-color: var(--nw-primary-dark);
+    --bs-btn-active-bg: var(--nw-primary-dark);
+    --bs-btn-active-border-color: var(--nw-primary-dark);
+    --bs-btn-disabled-bg: var(--nw-primary);
+    --bs-btn-disabled-border-color: var(--nw-primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--nw-primary);
+    --bs-btn-border-color: var(--nw-primary);
+    --bs-btn-hover-bg: var(--nw-primary);
+    --bs-btn-hover-border-color: var(--nw-primary);
+    --bs-btn-active-bg: var(--nw-primary-dark);
+    --bs-btn-active-border-color: var(--nw-primary-dark);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--nw-primary);
+    box-shadow: 0 0 0 0.2rem rgba(31, 78, 121, 0.3);
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+    border-color: var(--nw-border);
+    border-radius: 0.6rem;
+    box-shadow: 0 0.15rem 0.5rem rgba(22, 58, 92, 0.06);
+}
+
+.card-header {
+    background-color: var(--nw-primary-light);
+    color: var(--nw-primary-dark);
+    border-bottom-color: var(--nw-border);
+}
+
+/* Tarjetas del panel de inicio, con color por grupo */
+.module-card {
+    border-left: 5px solid var(--group-color, var(--nw-primary));
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(22, 58, 92, 0.12);
+}
+
+.module-card .module-total {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--group-color, var(--nw-primary));
+}
+
+.module-card .stretched-link {
+    color: var(--nw-text);
+    text-decoration: none;
+}
+
+.group-ventas { --group-color: var(--nw-ventas); }
+.group-catalogo { --group-color: var(--nw-catalogo); }
+.group-personal { --group-color: var(--nw-personal); }
+
+.group-title {
+    color: var(--group-color);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+/* ---------- Tablas ---------- */
+.table-responsive {
+    background-color: var(--nw-surface);
+    border: 1px solid var(--nw-border);
+    border-radius: 0.6rem;
+}
+
+.table-nw {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+    --bs-table-hover-bg: var(--nw-primary-light);
+}
+
+/* Encabezados pueden partirse en dos líneas para ahorrar ancho */
+.table-nw thead th {
+    background-color: var(--nw-primary);
+    color: #ffffff;
+    font-weight: 600;
+    vertical-align: bottom;
+    min-width: 6rem;
+    border-bottom: 0;
+}
+
+.table-nw td {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Columna de acciones fija a la derecha: visible aunque la tabla tenga scroll */
+.table-nw th:last-child,
+.table-nw td:last-child {
+    position: sticky;
+    right: 0;
+    max-width: none;
+    min-width: 0;
+    overflow: visible;
+    box-shadow: inset 1px 0 0 var(--nw-border);
+}
+
+.table-nw td:last-child {
+    background-color: var(--nw-surface);
+}
+
+.table-nw tbody tr:hover td:last-child {
+    background-color: var(--nw-primary-light);
+}
+
+.table-nw tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- Paginación ---------- */
+.pagination {
+    --bs-pagination-color: var(--nw-primary);
+    --bs-pagination-hover-color: var(--nw-primary-dark);
+    --bs-pagination-active-bg: var(--nw-primary);
+    --bs-pagination-active-border-color: var(--nw-primary);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(31, 78, 121, 0.3);
+}
+
+/* ---------- Formularios y fichas de detalle ---------- */
+.form-panel,
+.detail-list {
+    background-color: var(--nw-surface);
+    border: 1px solid var(--nw-border);
+    border-radius: 0.6rem;
+    padding: 1.25rem;
+    box-shadow: 0 0.15rem 0.5rem rgba(22, 58, 92, 0.06);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--nw-primary-dark);
+}
+
+.detail-list {
+    margin-inline: 0;
+}
+
+.detail-list dt {
+    font-weight: 600;
+    color: var(--nw-primary-dark);
+}
+
+.detail-list dd {
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Pie de página ---------- */
+.footer-nw {
+    margin-top: auto;
+    padding: 1rem 0;
+    background-color: var(--nw-surface);
+    border-top: 1px solid var(--nw-border);
+    color: var(--nw-muted);
+    font-size: 0.9rem;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
 }

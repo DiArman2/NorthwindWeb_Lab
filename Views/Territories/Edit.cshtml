@@ -1,37 +1,32 @@
 @model NorthwindWeb.Models.Territory
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar territorio";
 }
 
-<h1>Edit</h1>
+<h1 class="page-title">@ViewData["Title"]</h1>
 
-<h4>Territory</h4>
-<hr />
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
+    <div class="col-lg-6">
+        <form asp-action="Edit" class="form-panel">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="TerritoryId" />
-            <div class="form-group">
-                <label asp-for="TerritoryDescription" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="TerritoryDescription" class="form-label"></label>
                 <input asp-for="TerritoryDescription" class="form-control" />
                 <span asp-validation-for="TerritoryDescription" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="RegionId" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="RegionId" class="form-label"></label>
                 <select asp-for="RegionId" class="form-control" asp-items="ViewBag.RegionId"></select>
                 <span asp-validation-for="RegionId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+            <div class="d-flex gap-2 mt-2">
+                <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

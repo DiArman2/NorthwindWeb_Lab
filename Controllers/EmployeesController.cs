@@ -78,7 +78,7 @@ namespace NorthwindWeb.Controllers
         // GET: Employees/Create
         public IActionResult Create()
         {
-            ViewData["ReportsTo"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId");
+            ViewData["ReportsTo"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName");
             return View();
         }
 
@@ -87,7 +87,7 @@ namespace NorthwindWeb.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("EmployeeId,LastName,FirstName,Title,TitleOfCourtesy,BirthDate,HireDate,Address,City,Region,PostalCode,Country,HomePhone,Extension,Photo,Notes,ReportsTo,PhotoPath")] Employee employee)
+        public async Task<IActionResult> Create([Bind("EmployeeId,LastName,FirstName,Title,TitleOfCourtesy,BirthDate,HireDate,Address,City,Region,PostalCode,Country,HomePhone,Extension,Notes,ReportsTo,PhotoPath")] Employee employee)
         {
             if (ModelState.IsValid)
             {
@@ -95,7 +95,7 @@ namespace NorthwindWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ReportsTo"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", employee.ReportsTo);
+            ViewData["ReportsTo"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", employee.ReportsTo);
             return View(employee);
         }
 
@@ -112,7 +112,7 @@ namespace NorthwindWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["ReportsTo"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", employee.ReportsTo);
+            ViewData["ReportsTo"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", employee.ReportsTo);
             return View(employee);
         }
 
@@ -121,7 +121,7 @@ namespace NorthwindWeb.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(short id, [Bind("EmployeeId,LastName,FirstName,Title,TitleOfCourtesy,BirthDate,HireDate,Address,City,Region,PostalCode,Country,HomePhone,Extension,Photo,Notes,ReportsTo,PhotoPath")] Employee employee)
+        public async Task<IActionResult> Edit(short id, [Bind("EmployeeId,LastName,FirstName,Title,TitleOfCourtesy,BirthDate,HireDate,Address,City,Region,PostalCode,Country,HomePhone,Extension,Notes,ReportsTo,PhotoPath")] Employee employee)
         {
             if (id != employee.EmployeeId)
             {
@@ -133,6 +133,8 @@ namespace NorthwindWeb.Controllers
                 try
                 {
                     _context.Update(employee);
+                    // La foto no se edita en el formulario: conservar la que ya existe
+                    _context.Entry(employee).Property(e => e.Photo).IsModified = false;
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -148,7 +150,7 @@ namespace NorthwindWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ReportsTo"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", employee.ReportsTo);
+            ViewData["ReportsTo"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", employee.ReportsTo);
             return View(employee);
         }
 

@@ -70,7 +70,7 @@ namespace NorthwindWeb.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CategoryId,CategoryName,Description,Picture")] Category category)
+        public async Task<IActionResult> Create([Bind("CategoryId,CategoryName,Description")] Category category)
         {
             if (ModelState.IsValid)
             {
@@ -102,7 +102,7 @@ namespace NorthwindWeb.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(short id, [Bind("CategoryId,CategoryName,Description,Picture")] Category category)
+        public async Task<IActionResult> Edit(short id, [Bind("CategoryId,CategoryName,Description")] Category category)
         {
             if (id != category.CategoryId)
             {
@@ -114,6 +114,8 @@ namespace NorthwindWeb.Controllers
                 try
                 {
                     _context.Update(category);
+                    // La imagen no se edita en el formulario: conservar la que ya existe
+                    _context.Entry(category).Property(c => c.Picture).IsModified = false;
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)

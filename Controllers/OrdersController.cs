@@ -63,9 +63,9 @@ namespace NorthwindWeb.Controllers
         // GET: Orders/Create
         public IActionResult Create()
         {
-            ViewData["CustomerId"] = new SelectList(_context.Customers, "CustomerId", "CustomerId");
-            ViewData["EmployeeId"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId");
-            ViewData["ShipVia"] = new SelectList(_context.Shippers, "ShipperId", "ShipperId");
+            ViewData["CustomerId"] = new SelectList(_context.Customers.OrderBy(c => c.CompanyName), "CustomerId", "CompanyName");
+            ViewData["EmployeeId"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName");
+            ViewData["ShipVia"] = new SelectList(_context.Shippers.OrderBy(s => s.CompanyName), "ShipperId", "CompanyName");
             return View();
         }
 
@@ -82,9 +82,9 @@ namespace NorthwindWeb.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CustomerId"] = new SelectList(_context.Customers, "CustomerId", "CustomerId", order.CustomerId);
-            ViewData["EmployeeId"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", order.EmployeeId);
-            ViewData["ShipVia"] = new SelectList(_context.Shippers, "ShipperId", "ShipperId", order.ShipVia);
+            ViewData["CustomerId"] = new SelectList(_context.Customers.OrderBy(c => c.CompanyName), "CustomerId", "CompanyName", order.CustomerId);
+            ViewData["EmployeeId"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", order.EmployeeId);
+            ViewData["ShipVia"] = new SelectList(_context.Shippers.OrderBy(s => s.CompanyName), "ShipperId", "CompanyName", order.ShipVia);
             return View(order);
         }
 
@@ -101,9 +101,9 @@ namespace NorthwindWeb.Controllers
             {
                 return NotFound();
             }
-            ViewData["CustomerId"] = new SelectList(_context.Customers, "CustomerId", "CustomerId", order.CustomerId);
-            ViewData["EmployeeId"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", order.EmployeeId);
-            ViewData["ShipVia"] = new SelectList(_context.Shippers, "ShipperId", "ShipperId", order.ShipVia);
+            ViewData["CustomerId"] = new SelectList(_context.Customers.OrderBy(c => c.CompanyName), "CustomerId", "CompanyName", order.CustomerId);
+            ViewData["EmployeeId"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", order.EmployeeId);
+            ViewData["ShipVia"] = new SelectList(_context.Shippers.OrderBy(s => s.CompanyName), "ShipperId", "CompanyName", order.ShipVia);
             return View(order);
         }
 
@@ -139,9 +139,9 @@ namespace NorthwindWeb.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CustomerId"] = new SelectList(_context.Customers, "CustomerId", "CustomerId", order.CustomerId);
-            ViewData["EmployeeId"] = new SelectList(_context.Employees, "EmployeeId", "EmployeeId", order.EmployeeId);
-            ViewData["ShipVia"] = new SelectList(_context.Shippers, "ShipperId", "ShipperId", order.ShipVia);
+            ViewData["CustomerId"] = new SelectList(_context.Customers.OrderBy(c => c.CompanyName), "CustomerId", "CompanyName", order.CustomerId);
+            ViewData["EmployeeId"] = new SelectList(_context.Employees.OrderBy(e => e.FirstName).ThenBy(e => e.LastName), "EmployeeId", "FullName", order.EmployeeId);
+            ViewData["ShipVia"] = new SelectList(_context.Shippers.OrderBy(s => s.CompanyName), "ShipperId", "CompanyName", order.ShipVia);
             return View(order);
         }
 
