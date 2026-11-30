@@ -1,42 +1,30 @@
 @model List<ModuleSummary>
 @{
     ViewData["Title"] = "Inicio";
-
-    // Clase CSS del color de cada grupo
-    static string GroupCss(string group) => group switch
-    {
-        "Ventas" => "group-ventas",
-        "Catálogo" => "group-catalogo",
-        _ => "group-personal"
-    };
 }
 
-<h1 class="page-title">Panel de inicio</h1>
-<p class="text-muted">
-    Resumen de la base de datos Northwind: @Model.Count módulos y
-    <strong>@($"{Model.Sum(m => m.Total):N0}")</strong> registros en total.
-</p>
+<section class="nw-hero">
+    <h1>Northwind</h1>
+    <p>
+        Gestión de pedidos, catálogo y personal. La base de datos tiene @Model.Count módulos y
+        @($"{Model.Sum(m => m.Total):N0}") registros en total.
+    </p>
+    <a asp-controller="Orders" asp-action="Create" class="btn btn-light">Nuevo pedido</a>
+</section>
 
 @foreach (var group in ModuleCatalog.Groups)
 {
-    <section class="@GroupCss(group)">
-        <h2 class="group-title">@group</h2>
-        <div class="row g-3">
-            @foreach (var item in Model.Where(m => m.Module.Group == group))
-            {
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card module-card h-100">
-                        <div class="card-body">
-                            <div class="module-total">@($"{item.Total:N0}")</div>
-                            <div class="small text-muted mb-2">registros</div>
-                            <h3 class="h6 fw-bold mb-1">
-                                <a class="stretched-link" asp-controller="@item.Module.Controller" asp-action="Index">@item.Module.Name</a>
-                            </h3>
-                            <p class="small text-muted mb-0">@item.Module.Description</p>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </section>
+    <h2 class="group-label">@group</h2>
+    <div class="row g-3">
+        @foreach (var item in Model.Where(m => m.Module.Group == group))
+        {
+            <div class="col-6 col-lg-3">
+                <a class="module-link" asp-controller="@item.Module.Controller" asp-action="Index">
+                    <strong>@item.Module.Name</strong>
+                    <span class="count">@($"{item.Total:N0}") registros</span>
+                    <small>@item.Module.Description</small>
+                </a>
+            </div>
+        }
+    </div>
 }

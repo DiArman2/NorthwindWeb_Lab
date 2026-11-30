@@ -15,60 +15,54 @@
     var isHome = current == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
 }
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-nw mb-4">
-            <div class="container-fluid container-nw">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    <span class="brand-mark">N</span> NorthwindWeb
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                        aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar menú">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link @(isHome ? "active" : "")"
-                               aria-current="@(isHome ? "page" : null)"
-                               asp-controller="Home" asp-action="Index">Inicio</a>
+    <header class="nw-header">
+        <nav class="navbar navbar-expand-lg container-nw" aria-label="Navegación principal">
+            <a class="nw-brand" asp-controller="Home" asp-action="Index">NorthwindWeb</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link @(isHome ? "active" : "")"
+                           aria-current="@(isHome ? "page" : null)"
+                           asp-controller="Home" asp-action="Index">Inicio</a>
+                    </li>
+                    @foreach (var group in ModuleCatalog.Groups)
+                    {
+                        var modules = ModuleCatalog.InGroup(group).ToList();
+                        var groupActive = modules.Any(m => m.Controller == current);
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(groupActive ? "active" : "")" href="#"
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">@group</a>
+                            <ul class="dropdown-menu">
+                                @foreach (var module in modules)
+                                {
+                                    var active = module.Controller == current;
+                                    <li>
+                                        <a class="dropdown-item @(active ? "active" : "")"
+                                           aria-current="@(active ? "page" : null)"
+                                           asp-controller="@module.Controller" asp-action="Index">@module.Name</a>
+                                    </li>
+                                }
+                            </ul>
                         </li>
-                        @foreach (var group in ModuleCatalog.Groups)
-                        {
-                            var modules = ModuleCatalog.InGroup(group).ToList();
-                            var groupActive = modules.Any(m => m.Controller == current);
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle @(groupActive ? "active" : "")" href="#"
-                                   role="button" data-bs-toggle="dropdown" aria-expanded="false">@group</a>
-                                <ul class="dropdown-menu">
-                                    @foreach (var module in modules)
-                                    {
-                                        var active = module.Controller == current;
-                                        <li>
-                                            <a class="dropdown-item @(active ? "active" : "")"
-                                               aria-current="@(active ? "page" : null)"
-                                               asp-controller="@module.Controller" asp-action="Index">@module.Name</a>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
-                        }
-                    </ul>
-                </div>
+                    }
+                </ul>
             </div>
         </nav>
     </header>
 
-    <div class="container-fluid container-nw flex-grow-1">
-        <main role="main" class="pb-4">
-            <partial name="_Alerts" />
-            @RenderBody()
-        </main>
-    </div>
+    <main role="main" class="container-nw py-4 flex-grow-1">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
 
-    <footer class="footer-nw">
-        <div class="container-fluid container-nw d-flex flex-wrap justify-content-between gap-2">
+    <footer class="nw-footer">
+        <div class="container-nw d-flex flex-wrap justify-content-between gap-2">
             <span><strong>NorthwindWeb</strong> · Sistema de gestión Northwind</span>
-            <span>ASP.NET Core MVC · EF Core · PostgreSQL · &copy; @DateTime.Now.Year</span>
+            <span>ASP.NET Core MVC · EF Core · PostgreSQL</span>
         </div>
     </footer>
 
